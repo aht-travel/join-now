@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10243b">
+  <title>AHT Travel | Join the Presentation</title>
+  <style>
+    :root {
+      --navy: #10243b;
+      --navy-light: #183653;
+      --gold: #d7ad55;
+      --gold-pale: #fff7e6;
+      --ink: #243447;
+      --muted: #627184;
+      --paper: #ffffff;
+      --page: #f3f6fa;
+      --line: #e5eaf0;
+      --green: #1e7655;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 28px 16px 40px;
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--navy) 0, var(--navy) 220px, var(--page) 220px, var(--page) 100%);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    .page { width: 100%; max-width: 760px; margin: 0 auto; }
+    .brand {
+      padding: 8px 4px 25px;
+      color: #fff;
+      text-align: center;
+    }
+    .brand-name {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .brand-line {
+      width: 46px;
+      height: 3px;
+      margin: 14px auto 0;
+      border-radius: 4px;
+      background: var(--gold);
+    }
+    .join-card {
+      padding: 30px 28px;
+      text-align: center;
+      background: var(--paper);
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 18px;
+      box-shadow: 0 14px 38px rgba(8, 24, 42, .14);
+    }
+    .eyebrow {
+      margin: 0 0 9px;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0 0 10px;
+      color: var(--navy);
+      font-size: clamp(27px, 5vw, 38px);
+      line-height: 1.15;
+    }
+    .intro {
+      max-width: 490px;
+      margin: 0 auto 24px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .action {
+      display: none;
+      width: 100%;
+      max-width: 440px;
+      min-height: 76px;
+      margin: 0 auto;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 12px;
+      color: #fff;
+      font-size: clamp(23px, 4vw, 29px);
+      font-weight: 800;
+      letter-spacing: 1.1px;
+      text-decoration: none;
+      box-shadow: 0 6px 0 rgba(0,0,0,.12);
+      transition: transform .15s ease, filter .15s ease;
+    }
+    .action:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .action:focus-visible { outline: 4px solid #7caee0; outline-offset: 4px; }
+    .action.join { background: var(--green); }
+    .action.reserve { background: var(--navy-light); }
+    .action.visible { display: flex; }
+    .below-action {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .tiles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 18px;
+    }
+    .tile {
+      padding: 21px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      box-shadow: 0 5px 18px rgba(16,36,59,.045);
+    }
+    .tile.survey { grid-column: 1 / -1; }
+    .tile-icon {
+      display: flex;
+      width: 39px;
+      height: 39px;
+      margin-bottom: 13px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 11px;
+      background: #edf3f8;
+      font-size: 20px;
+    }
+    .tile h2 {
+      margin: 0 0 9px;
+      color: var(--navy);
+      font-size: 17px;
+      line-height: 1.3;
+    }
+    .tile p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .voucher {
+      background: var(--gold-pale);
+      border-color: #f0dfba;
+    }
+    .voucher .tile-icon { background: #f8e9c8; }
+    .voucher h2 { color: #79551a; }
+    .voucher-amount {
+      display: inline-block;
+      margin: 1px 0 9px;
+      color: #8b621e;
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -.5px;
+    }
+    .survey .tile-icon { background: #f1effa; }
+    .survey h2 { font-size: 19px; }
+    .survey p { color: #526174; }
+    .survey p + p { margin-top: 12px; }
+    .survey strong { color: #29394d; }
+    .survey .ideal { color: var(--navy); font-weight: 700; }
+    .footer {
+      padding: 20px 8px 0;
+      color: #8491a0;
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+    @media (max-width: 560px) {
+      body {
+        padding: 19px 13px 28px;
+        background: linear-gradient(180deg, var(--navy) 0, var(--navy) 190px, var(--page) 190px, var(--page) 100%);
+      }
+      .brand { padding-bottom: 19px; }
+      .join-card { padding: 25px 18px; border-radius: 15px; }
+      .action { min-height: 68px; }
+      .tiles { grid-template-columns: 1fr; gap: 12px; margin-top: 13px; }
+      .tile.survey { grid-column: auto; }
+      .tile { padding: 19px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="brand" aria-label="AHT Travel">
+      <p class="brand-name">Aloha Hawaii Tours &amp; Travel</p>
+      <div class="brand-line"></div>
+    </header>
+
+    <section class="join-card" aria-labelledby="page-title">
+      <p class="eyebrow">Your presentation is ready</p>
+      <h1 id="page-title">Join the Live Presentation</h1>
+      <p class="intro">When you're ready and safely settled, use the button below to continue.</p>
+
+      <a id="joinButton" class="action join" href="https://live.travelaht.com/aht">JOIN NOW</a>
+      <a id="reserveButton" class="action reserve" href="https://aht-travel.github.io/reserve-spot/">RESERVE NOW</a>
+      <p class="below-action" id="actionNote" aria-live="polite"></p>
+    </section>
+
+    <section class="tiles" aria-label="Important reminders">
+      <article class="tile">
+        <div class="tile-icon" aria-hidden="true">🛑</div>
+        <h2>Please join while stationary</h2>
+        <p>For your safety, please do not join while driving or riding in a moving vehicle. Find a safe, stationary place before connecting.</p>
+      </article>
+
+      <article class="tile voucher">
+        <div class="tile-icon" aria-hidden="true">🎁</div>
+        <h2>Extra $100 Rewards Voucher</h2>
+        <div class="voucher-amount">$100</div>
+        <p>Connect using a laptop, desktop, or tablet to receive an additional $100 Rewards Voucher. A wider screen makes the presentation easier to view and provides a more stable experience.</p>
+      </article>
+
+      <article class="tile survey">
+        <div class="tile-icon" aria-hidden="true">🗒️</div>
+        <h2>One Quick Step When You Join</h2>
+        <p>When you join, please complete a <strong>brief audience check-in</strong>. It may ask about <strong>U.S./Canadian residency</strong> and <strong>combined annual household income.</strong></p>
+        <p><strong>What does combined annual household income mean?</strong></p>
+        <p>The <strong>total income</strong> of <strong>you, your spouse or partner, and contributing family members in a year.</strong></p>
+        <p class="ideal">Ideally above $50,000/year.</p>
+        <p>This is a guideline, <strong>not a requirement</strong> to participate.</p>
+        <p><strong>Your answers will not affect your eligibility to participate</strong>—you are already invited. These questions help us profile our audience for research purposes. You can review and answer them when the presentation opens; there’s nothing else to fill out on this page.</p>
+        <p>Thank you, and we look forward to seeing you!</p>
+      </article>
+    </section>
+
+    <footer class="footer">Aloha Hawaii Tours &amp; Travel</footer>
+  </main>
+
+  <script>
+    (function () {
+      const joinButton = document.getElementById('joinButton');
+      const reserveButton = document.getElementById('reserveButton');
+      const actionNote = document.getElementById('actionNote');
+
+      function updateButton() {
+        // Use the Eastern Time zone so the schedule follows EST/EDT automatically.
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'America/New_York',
+          hour: '2-digit',
+          minute: '2-digit',
+          hourCycle: 'h23'
+        }).formatToParts(new Date());
+
+        const hour = Number(parts.find(part => part.type === 'hour').value);
+        const minute = Number(parts.find(part => part.type === 'minute').value);
+        const minutesSinceMidnight = hour * 60 + minute;
+
+        // Join is active from 12:45 PM inclusive until 7:45 PM exclusive, Eastern Time.
+        const joinIsActive = minutesSinceMidnight >= (12 * 60 + 45) &&
+                             minutesSinceMidnight < (19 * 60 + 45);
+
+        joinButton.classList.toggle('visible', joinIsActive);
+        reserveButton.classList.toggle('visible', !joinIsActive);
+        actionNote.textContent = '';
+      }
+
+      updateButton();
+      // Recheck frequently so the button switches automatically at the boundary.
+      window.setInterval(updateButton, 10000);
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) updateButton();
+      });
+    })();
+  </script>
+</body>
+</html>
