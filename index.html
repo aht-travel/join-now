@@ -284,6 +284,147 @@
       font-size: 11px;
       line-height: 1.5;
     }
+
+    /* Zoom connection choices shown after JOIN NOW is selected */
+    .connect-panel {
+      display: none;
+      max-width: 650px;
+      margin: 22px auto 0;
+      padding: 22px;
+      text-align: left;
+      border: 1px solid #dce4ef;
+      border-radius: 19px;
+      background: #f8faff;
+      box-shadow: 0 10px 28px rgba(16,29,51,.08);
+    }
+    .connect-panel.open { display: block; }
+    .connect-heading {
+      margin: 0 0 16px;
+      color: var(--navy);
+      text-align: center;
+      font-size: clamp(19px, 3.5vw, 23px);
+      font-weight: 850;
+      line-height: 1.3;
+    }
+    .connect-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+    }
+    .connect-option {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 19px;
+      border: 1px solid #dfe6ef;
+      border-radius: 16px;
+      background: #fff;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      font: inherit;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .connect-option:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 9px 22px rgba(16,29,51,.10);
+    }
+    .connect-option:focus-visible, .panel-back:focus-visible {
+      outline: 3px solid #84b9ee;
+      outline-offset: 3px;
+    }
+    .connect-option.recommended {
+      border: 2px solid #d6a43a;
+      background: linear-gradient(145deg, #fffdf7, #fff4d8);
+      animation: recommendedPulse 2.1s ease-in-out infinite;
+    }
+    .option-icon { font-size: 32px; line-height: 1; }
+    .option-title { color: var(--navy); font-size: 17px; font-weight: 850; }
+    .option-description { color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .recommended-label {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #147653;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .7px;
+      text-transform: uppercase;
+    }
+    .voucher-pulse {
+      display: block;
+      width: 100%;
+      margin-top: 3px;
+      padding: 10px 11px;
+      border: 1px solid #e3bd5d;
+      border-radius: 11px;
+      background: linear-gradient(110deg, #ffedb8, #fff8e4, #ffedb8);
+      color: #704b0c;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1.45;
+      animation: voucherCalloutPulse 1.65s ease-in-out infinite;
+    }
+    .connect-instructions {
+      display: none;
+      margin-top: 15px;
+      padding: 20px;
+      border: 1px solid #dce4ef;
+      border-radius: 15px;
+      background: #fff;
+    }
+    .connect-instructions.open { display: block; }
+    .connect-instructions h3 {
+      margin: 0 0 15px;
+      color: var(--navy);
+      font-size: 19px;
+    }
+    .method {
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: #f3f6fb;
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.65;
+      overflow-wrap: anywhere;
+    }
+    .method + .method { margin-top: 12px; }
+    .method strong { color: var(--navy); }
+    .zoom-link { color: #145b9b; font-weight: 800; overflow-wrap: anywhere; }
+    .panel-back {
+      display: inline-flex;
+      margin-top: 15px;
+      padding: 9px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      background: #fff;
+      color: #29415e;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 750;
+      cursor: pointer;
+    }
+    @keyframes recommendedPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(214,164,58,.10); }
+      50% { box-shadow: 0 0 0 5px rgba(214,164,58,.16), 0 9px 24px rgba(173,124,28,.12); }
+    }
+    @keyframes voucherCalloutPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(230,184,79,.18); }
+      50% { transform: scale(1.025); box-shadow: 0 0 0 5px rgba(230,184,79,.17), 0 5px 16px rgba(173,124,28,.16); }
+    }
+    @media (max-width: 600px) {
+      .connect-panel { padding: 17px; }
+      .connect-options { grid-template-columns: 1fr; }
+      .connect-option { padding: 17px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .connect-option.recommended, .voucher-pulse { animation: none !important; }
+    }
+
     @keyframes voucherGlow {
       0%, 100% { box-shadow: 0 10px 28px rgba(173,124,28,.12), 0 0 0 0 rgba(230,184,79,0); }
       50% { box-shadow: 0 13px 34px rgba(173,124,28,.22), 0 0 0 5px rgba(230,184,79,.13); }
@@ -325,9 +466,43 @@
       <h1 id="page-title">Join the Live Presentation</h1>
       <p class="intro">When you're ready and safely settled, use the button below to continue.</p>
 
-      <a id="joinButton" class="action join" href="https://live.travelaht.com/aht">JOIN NOW</a>
+      <button id="joinButton" class="action join" type="button" aria-haspopup="dialog" aria-controls="connectPanel">JOIN NOW</button>
       <a id="reserveButton" class="action reserve" href="https://go.travelaht.com/meetings/nicko-mallari">RESERVE NOW</a>
       <p class="below-action" id="actionNote" aria-live="polite"></p>
+
+      <section id="connectPanel" class="connect-panel" role="dialog" aria-modal="false" aria-labelledby="connectHeading" aria-hidden="true">
+        <h2 class="connect-heading" id="connectHeading">How would you like to connect on Zoom?</h2>
+        <div class="connect-options" id="connectOptions">
+          <button type="button" class="connect-option" id="mobileOption">
+            <span class="option-icon" aria-hidden="true">📱</span>
+            <span class="option-title">Mobile phone</span>
+            <span class="option-description">Connect directly using your mobile phone.</span>
+          </button>
+          <button type="button" class="connect-option recommended" id="wideOption">
+            <span class="recommended-label">★ Recommended</span>
+            <span class="option-icon" aria-hidden="true">💻</span>
+            <span class="option-title">Wide-screen device</span>
+            <span class="option-description">Join using a laptop, desktop, or tablet for a clearer, more comfortable viewing experience.</span>
+            <span class="voucher-pulse">🎁 CONNECT THIS WAY &amp; RECEIVE AN EXTRA $100 REWARDS VOUCHER ON TOP!</span>
+          </button>
+        </div>
+        <div class="connect-instructions" id="wideInstructions" aria-live="polite">
+          <h3>Connect using your laptop, desktop, or tablet</h3>
+          <div class="method">
+            <strong>Method 1: Use a web browser</strong><br>
+            Open a web browser on your laptop, desktop, or tablet, such as Chrome or Safari, then type this address:<br>
+            <a class="zoom-link" href="https://live.travelaht.com/aht" target="_blank" rel="noopener">https://live.travelaht.com/aht</a>
+          </div>
+          <div class="method">
+            <strong>Method 2: Use the Zoom app</strong><br>
+            Open the Zoom app and click <strong>JOIN</strong>. You do not need to sign in.<br><br>
+            <strong>Meeting ID:</strong> 917 5014 9037<br>
+            <strong>Passcode:</strong> #2026
+          </div>
+          <button type="button" class="panel-back" id="backToOptions">← Back to connection options</button>
+        </div>
+      </section>
+
     </section>
 
     <section class="tiles" aria-label="Important reminders">
@@ -379,10 +554,25 @@
   </main>
 
   <script>
+
     (function () {
       const joinButton = document.getElementById('joinButton');
       const reserveButton = document.getElementById('reserveButton');
       const actionNote = document.getElementById('actionNote');
+      const connectPanel = document.getElementById('connectPanel');
+      const connectOptions = document.getElementById('connectOptions');
+      const wideInstructions = document.getElementById('wideInstructions');
+      const mobileOption = document.getElementById('mobileOption');
+      const wideOption = document.getElementById('wideOption');
+      const backToOptions = document.getElementById('backToOptions');
+      const zoomUrl = 'https://live.travelaht.com/aht';
+
+      function closeConnectPanel() {
+        connectPanel.classList.remove('open');
+        connectPanel.setAttribute('aria-hidden', 'true');
+        wideInstructions.classList.remove('open');
+        connectOptions.style.display = 'grid';
+      }
 
       function updateButton() {
         // Use Eastern Time; this automatically accounts for EST/EDT daylight saving changes.
@@ -397,14 +587,42 @@
         const minute = Number(parts.find(part => part.type === 'minute').value);
         const minutesSinceMidnight = hour * 60 + minute;
 
-        // JOIN NOW is active from 12:45 PM inclusive until 7:45 PM exclusive, Eastern Time.
+        // Keep the existing schedule: JOIN NOW active 12:45 PM–7:45 PM ET;
+        // RESERVE NOW remains visible and active outside that window.
         const joinIsActive = minutesSinceMidnight >= (12 * 60 + 45) &&
                              minutesSinceMidnight < (19 * 60 + 45);
 
         joinButton.classList.toggle('visible', joinIsActive);
         reserveButton.classList.toggle('visible', !joinIsActive);
+        joinButton.disabled = !joinIsActive;
+        joinButton.setAttribute('aria-disabled', String(!joinIsActive));
+        if (!joinIsActive) closeConnectPanel();
         actionNote.textContent = '';
       }
+
+      joinButton.addEventListener('click', function () {
+        if (joinButton.disabled) return;
+        connectPanel.classList.add('open');
+        connectPanel.setAttribute('aria-hidden', 'false');
+        wideInstructions.classList.remove('open');
+        connectOptions.style.display = 'grid';
+        connectPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      mobileOption.addEventListener('click', function () {
+        window.location.href = zoomUrl;
+      });
+
+      wideOption.addEventListener('click', function () {
+        connectOptions.style.display = 'none';
+        wideInstructions.classList.add('open');
+        wideInstructions.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      backToOptions.addEventListener('click', function () {
+        wideInstructions.classList.remove('open');
+        connectOptions.style.display = 'grid';
+      });
 
       updateButton();
       window.setInterval(updateButton, 10000);
@@ -412,6 +630,7 @@
         if (!document.hidden) updateButton();
       });
     })();
+
   </script>
 </body>
 </html>
